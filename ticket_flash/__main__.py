@@ -171,5 +171,23 @@ def _export_schema() -> None:
     init_file.write_text(init_statement, encoding="utf-8")
 
 
+@main.group()
+def doc() -> None:
+    """Helpful documentation about your current system."""
+
+
+@doc.group()
+def endpoints() -> None:
+    """Http Endpoints."""
+
+
+@endpoints.command("list")
+def list_endpoints() -> None:
+    """List all http endpoints."""
+    server = Server()
+    for endpoint in server._get_routes():  # pylint: disable=protected-access
+        print(endpoint.method + (5 - len(endpoint.method)) * " ", endpoint.path)
+
+
 if __name__ == "__main__":
     main()

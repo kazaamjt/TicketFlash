@@ -10,10 +10,10 @@ import asyncpg
 from aiohttp import web
 from pydantic import ValidationError
 
-from ..backend.database import SCHEMA_VERSION, Database
-from ..backend.objects import User, UserMetadata
-from . import PATH_V1, VERSION
-from .request_objects import HTTPRequestModel, UserCreateRequest
+from ...backend.database import SCHEMA_VERSION, Database
+from ...backend.objects import User, UserMetadata
+from .. import PATH_V1, VERSION
+from ..request_objects import HTTPRequestModel, UserCreateRequest
 
 
 async def validate_data[T: HTTPRequestModel](
