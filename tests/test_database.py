@@ -16,7 +16,8 @@ import pytest
 from pytest_mock import MockerFixture
 
 from ticket_flash.backend.database import Database
-from ticket_flash.backend.objects import User, UserMetadata
+from ticket_flash.backend.objects import User, UserLogin, UserMetadata, create_login
+from ticket_flash.backend.password_util import rotate_pepper, verify
 from ticket_flash.types import now
 
 
@@ -123,3 +124,20 @@ async def test_usermetadata_object(tmp_database: Database) -> None:
     assert verify_id.user_id == user_metadata.user_id
     assert verify_id.created_at == user_metadata.created_at
     assert verify_id is not user_metadata
+
+
+@pytest.mark.asyncio(loop_scope="session")
+async def test_userlogin_object(tmp_database: Database, mock_pepper: None) -> None:
+    user_id = uuid4()
+    password = "test_pass_123"
+    email = "test_userlogin_object@test.local"
+    user = User(id=user_id, email=email)
+    await user.insert(tmp_database)
+    user_login = create_login(user_id=user_id, password=password)
+    await user_login.insert(tmp_database)
+
+    verify_login = await UserLogin.get(tmp_database, email)
+    assert verify_login is not None
+    assert verify_login.user_id == user_id
+    rotate_pepper()
+    assert verify(password, verify_login.pepper_version, verify_login.password_hash)

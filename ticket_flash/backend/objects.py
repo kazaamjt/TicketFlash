@@ -275,6 +275,19 @@ class UserLogin(BackendObject):
             statement, self.user_id, self.password_hash, self.pepper_version
         )
 
+    @classmethod
+    async def get(cls, db: "Database", email: str) -> "UserLogin | None":
+        """Retrieve a user pass by given email."""
+        statement = "SELECT user_logins.* "
+        statement += f"FROM {cls.get_table_name()} "
+        statement += "JOIN users ON user_logins.user_id = users.id "
+        statement += "WHERE users.email = $1"
+        row = await db.fetchrow(statement, email)
+        if row is None:
+            return None
+
+        return UserLogin(**row)
+
 
 def create_login(user_id: UUID, password: str) -> UserLogin:
     version, hashed_pash = password_util.hash_password(password)

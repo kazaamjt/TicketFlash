@@ -114,8 +114,8 @@ class Health(Endpoint):
 @register_endpoint
 class Users(Endpoint):
     """
-    Creation of users.
-    Not for authentication!
+    Creation and management of users.
+    Not for authentication.
     """
 
     path = PATH_V1 + "/users"
