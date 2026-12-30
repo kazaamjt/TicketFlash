@@ -1,5 +1,6 @@
 """
 Request Objects describe what an http request should look like.
+They often also expose lower level methods for DB access or similar.
 """
 
 from typing import TYPE_CHECKING
@@ -58,3 +59,6 @@ class UserCreateRequest(HTTPRequestModel):
         await user_login.insert(db)
 
         return user, user_metadata
+
+
+# class LoginRequest(HTTPRequestModel):
