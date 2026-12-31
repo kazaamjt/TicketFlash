@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Awaitable, Callable, ParamSpec
 
 import click
+from asyncpg.exceptions import DuplicateObjectError
 
 from . import DEVMODE, PRODUCTION, __version__, config
 from .backend import password_util
@@ -107,7 +108,11 @@ def init_db(username: str | None, db_name: str | None) -> None:
 async def _init_db(username: str | None, db_name: str | None) -> None:
     config.IGNORE_MISSING_DEFAULTS = True
     db = Database()
-    await db.init(username, db_name)
+    try:
+        await db.init(username, db_name)
+    except DuplicateObjectError:
+        print(f"ERROR: Postgres role '{username}' already exists.")
+        sys.exit(1)
 
 
 @main.group()

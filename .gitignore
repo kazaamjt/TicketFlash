@@ -11,5 +11,6 @@ venv
 # Environment files
 .env
 env_vars
+config
 
 # Test files

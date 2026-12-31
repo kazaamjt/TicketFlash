@@ -303,5 +303,4 @@ def mk_config_dir() -> None:
 
 
 def get_config_dir() -> Path:
-    mk_config_dir()
     return CONFIG_DIR

@@ -99,6 +99,8 @@ def _load_peppers() -> PepperStruct:
 
 
 def _save_peppers(pepper_struct: PepperStruct) -> None:
+    if not PEPPERS_FILE.exists():
+        config.mk_config_dir()
     with PEPPERS_FILE.open(mode="w") as f:
         f.write(pepper_struct.model_dump_json(indent=4, exclude={"loaded"}))
 

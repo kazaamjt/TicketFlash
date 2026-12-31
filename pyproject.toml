@@ -3,10 +3,10 @@ name = "TicketFlash"
 dynamic = ["version"]
 readme = {file = "README.md", content-type = "text/markdown"}
 authors = [
-    {name = "kazaamjt", email = "kazaamjt@gmail.com"},
+    {name = "Yaron Vanhulst", email = "yaron.Vanhulst@telenet.be"},
 ]
 maintainers = [
-    {name = "kazaamjt", email = "kazaamjt@gmail.com"},
+    {name = "Yaron Vanhulst", email = "yaron.Vanhulst@telenet.be"},
 ]
 license = "MIT"
 license-files = ["LICENSE"]
